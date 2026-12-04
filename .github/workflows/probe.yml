@@ -1,0 +1,20 @@
+name: Probe schedule pages
+on:
+  push:
+    branches: [probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node tools/probe.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe-out
+          path: probe-out
