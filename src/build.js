@@ -15,3 +15,10 @@ const out = {
 };
 await writeFile(new URL('../public/classes.json', import.meta.url), JSON.stringify(out, null, 2));
 console.log(`Wrote ${out.venues.length} venues and ${classes.length} classes to public/classes.json`);
+
+// Summary for the job log.
+const chill = classes.filter((c) => c.intensity === 'chill');
+console.log(`Exercise: ${classes.length - chill.length}, Chill / restore: ${chill.length}`);
+console.log(`Chill titles: ${[...new Set(chill.map((c) => c.title))].join(' | ')}`);
+console.log(`Exercise titles: ${[...new Set(classes.filter((c) => c.intensity === 'exercise').map((c) => c.title))].join(' | ')}`);
+console.log(`With instructor: ${classes.filter((c) => c.instructor).length} of ${classes.length}`);
