@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: 22
       - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
-      - run: node tools/terms.mjs
+      - run: node tools/probe5.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: probe-out
