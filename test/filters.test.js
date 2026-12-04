@@ -14,12 +14,17 @@ test('yoga is excluded by title or category', () => {
   assert.equal(isExcluded(mk('Power Vinyasa Flow', 'near', '2026-12-03T08:00:00Z')), true);
   assert.equal(isExcluded(mk('Stretch', 'near', '2026-12-03T08:00:00Z', { category: 'Yoga' })), true);
   assert.equal(isExcluded(mk('BODYPUMP', 'near', '2026-12-03T08:00:00Z')), false);
+  assert.equal(isExcluded(mk('Yogilates', 'near', '2026-12-03T08:00:00Z')), true);
+  assert.equal(isExcluded(mk('Kids Climb Time', 'near', '2026-12-03T08:00:00Z')), true);
+  assert.equal(isExcluded(mk('Book a Tour', 'near', '2026-12-03T08:00:00Z')), true);
 });
 
 test('intensity: stretch and recovery are chill, others are exercise', () => {
   assert.equal(intensity(mk('Mobility & Stretch', 'near', '2026-12-03T08:00:00Z')), 'chill');
   assert.equal(intensity(mk('Foam Roll & Recover', 'near', '2026-12-03T08:00:00Z')), 'chill');
   assert.equal(intensity(mk('HIIT Bootcamp', 'near', '2026-12-03T08:00:00Z')), 'exercise');
+  assert.equal(intensity(mk('Tai Chi', 'near', '2026-12-03T08:00:00Z')), 'chill');
+  assert.equal(intensity(mk('BODYBALANCE Express', 'near', '2026-12-03T08:00:00Z')), 'chill');
 });
 
 test('drive limit depends on source; unknown drive time is kept', () => {

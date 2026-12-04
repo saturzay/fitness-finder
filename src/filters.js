@@ -1,7 +1,7 @@
 import { config } from './config.js';
 
-export function isExcluded(cls, pattern = config.excludePattern) {
-  return pattern.test(cls.title) || pattern.test(cls.category || '');
+export function isExcluded(cls, pattern = config.excludePattern, notAClass = config.notAClassPattern) {
+  return pattern.test(cls.title) || pattern.test(cls.category || '') || notAClass.test(cls.title);
 }
 
 export function intensity(cls, pattern = config.chillPattern) {
