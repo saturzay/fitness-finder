@@ -6,10 +6,11 @@ export async function getJson(url, fetchImpl = fetch) {
   return res.json();
 }
 
-export function makeClass({ venueId, source, title, category = '', start, end = null, instructor = '', bookUrl = '' }) {
+export function makeClass({ venueId, source, title, category = '', start, end = null, instructor = '', bookUrl = '', spotsLeft = null, capacity = null }) {
   return {
     id: `${venueId}:${start}:${title}`,
     source, venueId, title: String(title).trim(), category, start, end,
     instructor: String(instructor || '').trim(), classRating: null, bookUrl, sample: false,
+    spotsLeft: spotsLeft == null || spotsLeft === '' ? null : Number(spotsLeft), capacity: capacity == null || capacity === '' ? null : Number(capacity),
   };
 }

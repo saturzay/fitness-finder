@@ -23,7 +23,8 @@ export async function loadYmca({ venueId, locationId, days = 7, now = new Date()
       const start = new Date(o.occurs_at).toISOString();
       const mins = (Number(o.duration_in_hours) || 0) * 60 + (Number(o.duration_in_minutes) || 0);
       out.push(makeClass({ venueId, source: 'ymca', title: o.service_title, category: o.service_category_name || '',
-        start, end: addMinutes(start, mins), instructor: o.trainer_name, bookUrl: BOOK }));
+        start, end: addMinutes(start, mins), instructor: o.trainer_name, bookUrl: BOOK,
+        spotsLeft: o.spare_slots, capacity: o.service_group_size }));
     }
   }
   return out;

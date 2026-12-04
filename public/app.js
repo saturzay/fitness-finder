@@ -68,6 +68,7 @@ function render() {
         el('div', { className: 'sub', textContent: [c.instructor && `with ${c.instructor}`, state.tab === 'all' && v ? v.short : ''].filter(Boolean).join(' · ') }),
         el('div', { className: 'meta' },
           el('span', { className: `badge ${c.intensity}`, textContent: c.intensity === 'chill' ? 'Chill' : 'Exercise' }),
+          c.spotsLeft != null ? el('span', { className: c.spotsLeft > 0 ? 'spots' : 'spots full', textContent: c.spotsLeft > 0 ? `${c.spotsLeft} spots left` : 'Full' }) : '',
           c.classRating != null ? el('span', { textContent: `★ ${c.classRating.toFixed(1)} class on ClassPass` }) : '')),
       c.bookUrl ? el('a', { className: 'book', href: c.bookUrl, target: '_blank', rel: 'noopener', textContent: 'Book' }) : '');
   }));
