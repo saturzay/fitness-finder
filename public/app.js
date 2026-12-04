@@ -42,7 +42,9 @@ function render() {
       el('div', { className: 'addr', textContent: studio.address }),
       studio.rating != null ? el('div', { className: 'rate' }, el('b', { textContent: `★ ${studio.rating.toFixed(1)}` }),
         el('span', { className: 'muted', textContent: ` on ClassPass · ${studio.ratingCount} ratings` })) : '',
-      studio.reviewsUrl ? el('a', { href: studio.reviewsUrl, target: '_blank', rel: 'noopener', textContent: 'See reviews on ClassPass' }) : '');
+      el('div', { className: 'links' },
+        studio.scheduleUrl ? el('a', { href: studio.scheduleUrl, target: '_blank', rel: 'noopener', textContent: 'Studio schedule' }) : '',
+        studio.reviewsUrl ? el('a', { href: studio.reviewsUrl, target: '_blank', rel: 'noopener', textContent: 'See reviews on ClassPass' }) : ''));
   }
 
   $('days').replaceChildren(...days.map((d) => {
