@@ -18,11 +18,19 @@ Needs Node 20 or later. No dependencies.
 
 Settings (origin, max drive time, excluded class words) are in `src/config.js`.
 
-## Open items (guesses are marked GUESS in the code)
+## Schedule readers
 
-- **YMCA data:** the schedule at https://www.ymcasv.org/group-exercise-schedule loads in the browser.
-  Its data endpoint is not known yet. Until then, `data/manual/ymca.csv` is used.
-- **ClassPass data:** ClassPass has no API for members. For now, add classes to
-  `data/manual/classpass.csv` by hand.
-- **Drive times** in `src/venues.js` are estimates, not measured.
-- All rows in `data/manual/*.csv` with `sample=yes` are fake sample data.
+Each reader is in `src/sources/` and is listed in `src/sources/index.js`.
+A reader that fails is logged and skipped. The daily GitHub Action shows which readers worked.
+
+| Studio | Reader | Data feed |
+|---|---|---|
+| Movement Mountain View, Movement Sunnyvale | `movement.js` | movementgyms.com calendar feed |
+| Siena Physio | `arketa.js` | Arketa public schedule widget |
+| FLO Pilates | `mariana.js` | Mariana Tek public class list |
+| HaoExpression | `pike13.js` | Pike13 public schedule |
+| El Camino, Palo Alto, Northwest, East Palo Alto YMCA | `ymca.js` | ymcasv.org schedule widget feed |
+
+All other studios: add classes by hand to `data/manual/classes.csv`.
+ClassPass ratings are typed by hand into `data/studio-candidates.csv`. ClassPass is not read automatically.
+Drive times in `data/studio-candidates.csv` are hand estimates from Mountain View Caltrain.
