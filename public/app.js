@@ -1,5 +1,5 @@
 const tz = 'America/Los_Angeles';
-const state = { tab: 'all', day: null, level: 'all', data: null };
+const state = { tab: 'all', day: null, level: 'all', type: 'all', data: null };
 const dayKey = (iso) => new Date(iso).toLocaleDateString('en-CA', { timeZone: tz });
 const fmtTime = (iso) => new Date(iso).toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
 const mins = (c) => (c.end ? Math.round((new Date(c.end) - new Date(c.start)) / 60000) + ' min' : '');
@@ -56,7 +56,10 @@ function render() {
   $('levels').replaceChildren(...[['all', 'All'], ['exercise', 'Exercise'], ['chill', 'Chill / restore']]
     .map(([k, label]) => toggle(label, state.level === k, () => { state.level = k; render(); })));
 
-  const shown = data.classes.filter((c) => dayKey(c.start) === state.day &&
+  $('types').replaceChildren(...[['all', 'All types'], ['cycle', 'Cycle'], ['dance', 'Dance']]
+    .map(([k, label]) => toggle(label, state.type === k, () => { state.type = k; render(); })));
+
+  const shown = data.classes.filter((c) => (state.type === 'all' || (c.types || []).includes(state.type)) && dayKey(c.start) === state.day &&
     (state.tab === 'all' || c.venueId === state.tab) && (state.level === 'all' || c.intensity === state.level));
   if (!shown.length) { $('list').replaceChildren(el('p', { className: 'empty', textContent: 'No classes match. Try another day or intensity.' })); return; }
   $('list').replaceChildren(...shown.map((c) => {

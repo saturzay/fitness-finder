@@ -8,6 +8,11 @@ export function intensity(cls, pattern = config.chillPattern) {
   return pattern.test(cls.title) || pattern.test(cls.category || '') ? 'chill' : 'exercise';
 }
 
+export function classTypes(cls, patterns = config.typePatterns) {
+  const text = `${cls.title} ${cls.category || ''}`;
+  return Object.entries(patterns).filter(([, re]) => re.test(text)).map(([k]) => k);
+}
+
 export function maxMinutesFor(venue, limits = config.maxDriveMinutes) {
   return limits[venue.source] ?? limits.studio;
 }
@@ -27,7 +32,7 @@ export function mergeClasses(lists, venueLookup, opts = {}) {
     if (isExcluded(cls, opts.excludePattern)) continue;
     const venue = venueLookup(cls.venueId);
     if (venue && !isWithinDrive(venue, opts.maxDriveMinutes)) continue;
-    out.push({ ...cls, intensity: intensity(cls, opts.chillPattern) });
+    out.push({ ...cls, intensity: intensity(cls, opts.chillPattern), types: classTypes(cls) });
   }
   return out.sort((a, b) => a.start.localeCompare(b.start));
 }

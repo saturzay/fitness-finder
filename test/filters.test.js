@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isExcluded, intensity, mergeClasses, isWithinDrive } from '../src/filters.js';
+import { isExcluded, intensity, mergeClasses, isWithinDrive, classTypes } from '../src/filters.js';
 import { parseCsv } from '../src/csv.js';
 import { normalizeRow } from '../src/normalize.js';
 import { loadStudios } from '../src/venues.js';
@@ -52,4 +52,12 @@ test('studio csv becomes venues with ClassPass rating and reviews link', () => {
 
 test('csv parser handles quotes and commas', () => {
   assert.deepEqual(parseCsv('a,b\n"x, y","say ""hi"""\n'), [{ a: 'x, y', b: 'say "hi"' }]);
+});
+
+test('class types: cycle and dance', () => {
+  assert.deepEqual(classTypes(mk('RPM', 'near', '2026-12-03T08:00:00Z')), ['cycle']);
+  assert.deepEqual(classTypes(mk('Indoor Cycle', 'near', '2026-12-03T08:00:00Z')), ['cycle']);
+  assert.deepEqual(classTypes(mk('Zumba Toning', 'near', '2026-12-03T08:00:00Z')), ['dance']);
+  assert.deepEqual(classTypes(mk('Beginning Ballet', 'near', '2026-12-03T08:00:00Z')), ['dance']);
+  assert.deepEqual(classTypes(mk('BODYPUMP', 'near', '2026-12-03T08:00:00Z')), []);
 });

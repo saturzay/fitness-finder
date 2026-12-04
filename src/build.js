@@ -22,3 +22,5 @@ console.log(`Exercise: ${classes.length - chill.length}, Chill / restore: ${chil
 console.log(`Chill titles: ${[...new Set(chill.map((c) => c.title))].join(' | ')}`);
 console.log(`Exercise titles: ${[...new Set(classes.filter((c) => c.intensity === 'exercise').map((c) => c.title))].join(' | ')}`);
 console.log(`With instructor: ${classes.filter((c) => c.instructor).length} of ${classes.length}`);
+console.log(`Cycle: ${[...new Set(classes.filter((c) => c.types.includes('cycle')).map((c) => c.title))].join(' | ')}`);
+console.log(`Dance: ${[...new Set(classes.filter((c) => c.types.includes('dance')).map((c) => c.title))].join(' | ')}`);
