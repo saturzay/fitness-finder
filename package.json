@@ -1,0 +1,12 @@
+{
+  "name": "fitness-finder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Merge ClassPass and YMCA class schedules near Mountain View, CA. Skips yoga.",
+  "scripts": {
+    "build": "node src/build.js",
+    "start": "node src/build.js && node src/serve.js",
+    "test": "node --test test/*.test.js"
+  }
+}

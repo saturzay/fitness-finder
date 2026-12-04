@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class Finder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Classes near Mountain View</h1>
+  <p id="subtitle" class="muted">Loading…</p>
+  <nav id="tabs" aria-label="Studio"></nav>
+</header>
+<main>
+  <section id="studio" aria-label="Studio details" hidden></section>
+  <div id="days" class="days" role="group" aria-label="Day"></div>
+  <div id="levels" class="seg" role="group" aria-label="Intensity"></div>
+  <div id="list" aria-live="polite"></div>
+</main>
+<footer id="sample" hidden>Some classes are sample data, not real schedules.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
