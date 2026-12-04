@@ -38,3 +38,4 @@ footer { position:sticky; bottom:0; padding:8px 16px; background:#FFF4D6; border
 details { margin-top:6px; font-size:13px; color:#33363D; } details summary { cursor:pointer; color:#2457D6; font-weight:600; min-height:28px; display:flex; align-items:center; } details p { margin:4px 0 0; line-height:1.45; }
 article { align-items:flex-start; } .book { align-self:center; }
 .gcal { display:inline-flex; align-items:center; min-height:32px; margin-top:4px; font-size:13px; font-weight:600; color:#2457D6; text-decoration:none; }
+.seg button { padding:0 4px; font-size:13px; }
