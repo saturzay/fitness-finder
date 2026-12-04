@@ -10,6 +10,7 @@ export async function loadMovement({ venueId, gym, days = 7, now = new Date(), f
   const out = [];
   for (const m of months) {
     const body = await getJson(`https://movementgyms.com/api/calendar/${gym}?m=${m}&w=8`, fetchImpl);
+    const descs = (body.descriptions || []).map(richText);
     for (const o of body.occurrences || []) {
       if (o.gymSlug && o.gymSlug !== gym) continue;
       const start = zonedToIso(o.date, o.time);
@@ -18,8 +19,17 @@ export async function loadMovement({ venueId, gym, days = 7, now = new Date(), f
         venueId, source: 'movement', title: o.name, category: o.discipline || '',
         start, end: addMinutes(start, o.durationMinutes), instructor: o.instructor,
         bookUrl: o.signUpLink || `https://movementgyms.com/${gym}/calendar/`,
+        description: descs[o.descriptionIndex] || '',
       }));
     }
   }
   return out;
+}
+
+// descriptions[i] is a list of blocks: { kind, children: [{ kind: 'text', text } | nested] }
+function richText(node) {
+  if (node == null) return '';
+  if (typeof node === 'string') return node;
+  if (Array.isArray(node)) return node.map(richText).join(' ');
+  return node.text != null ? node.text : richText(node.children);
 }

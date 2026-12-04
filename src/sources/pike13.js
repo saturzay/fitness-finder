@@ -1,3 +1,4 @@
+import { cleanText } from './common.js';
 // Pike13 public schedule reader. Docs: https://developer.frontdeskhq.com/docs/api/v2
 // GET https://{sub}.pike13.com/api/v2/front/event_occurrences?from=&to=  ("No authentication required")
 // A client_id is required. Default: the public web client id that the studio's own Pike13 schedule page sends.
@@ -25,5 +26,6 @@ export async function loadPike13({ venueId, subdomain, days = 7, clientId = proc
     classRating: null,
     bookUrl: o.url || `https://${subdomain}.pike13.com/schedule`,
     sample: false,
+    description: cleanText(o.description),
   }));
 }

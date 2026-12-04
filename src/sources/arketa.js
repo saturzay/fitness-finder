@@ -16,6 +16,6 @@ export async function loadArketa({ venueId, partnerId, widgetName, days = 7, now
     .map((c) => {
       const start = new Date(c.start_time * 1000).toISOString();
       return makeClass({ venueId, source: 'arketa', title: c.name, category: c.experience_type || '', start,
-        end: addMinutes(start, c.duration), instructor: c.hostName, bookUrl: `https://app.arketa.co/${widgetName}/schedule` });
+        end: addMinutes(start, c.duration), instructor: c.hostName, description: c.description, bookUrl: `https://app.arketa.co/${widgetName}/schedule` });
     });
 }

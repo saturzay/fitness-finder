@@ -14,7 +14,7 @@ export async function loadMariana({ venueId, brand, locationId, bookUrl, days = 
       if (c.is_cancelled) continue;
       out.push(makeClass({ venueId, source: 'mariana', title: c.class_type?.name || c.name, category: (c.class_tags || []).map((t) => t.name).join(', '),
         start: new Date(c.start_datetime).toISOString(), end: addMinutes(c.start_datetime, c.class_type?.duration),
-        instructor: (c.instructors || []).map((i) => i.name).join(', '), bookUrl }));
+        instructor: (c.instructors || []).map((i) => i.name).join(', '), bookUrl, description: c.class_type?.description }));
     }
     url = body.next;
   }

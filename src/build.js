@@ -24,3 +24,4 @@ console.log(`Exercise titles: ${[...new Set(classes.filter((c) => c.intensity ==
 console.log(`With instructor: ${classes.filter((c) => c.instructor).length} of ${classes.length}`);
 console.log(`Cycle: ${[...new Set(classes.filter((c) => c.types.includes('cycle')).map((c) => c.title))].join(' | ')}`);
 console.log(`Dance: ${[...new Set(classes.filter((c) => c.types.includes('dance')).map((c) => c.title))].join(' | ')}`);
+console.log(`With description: ${classes.filter((c) => c.description).length} of ${classes.length}; Y: ${classes.filter((c) => c.source === "ymca" && c.description).length} of ${classes.filter((c) => c.source === "ymca").length}`);

@@ -35,3 +35,5 @@ footer { position:sticky; bottom:0; padding:8px 16px; background:#FFF4D6; border
 .chips { display:flex; gap:8px; flex-wrap:wrap; }
 .chips button { min-height:40px; padding:0 16px; border-radius:20px; border:1px solid #C9CAC4; background:#fff; font:inherit; font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; }
 .chips button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+details { margin-top:6px; font-size:13px; color:#33363D; } details summary { cursor:pointer; color:#2457D6; font-weight:600; min-height:28px; display:flex; align-items:center; } details p { margin:4px 0 0; line-height:1.45; }
+article { align-items:flex-start; } .book { align-self:center; }

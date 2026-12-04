@@ -15,13 +15,14 @@ test('zonedToIso handles standard and daylight time', () => {
 });
 
 test('movement reader keeps classes in the window, with instructor', async () => {
-  const body = { occurrences: [
-    { name: 'Zumba', instructor: 'Emily C.', gymSlug: 'mountain-view', discipline: 'fitness', time: '13:30', durationMinutes: 60, signUpLink: 'https://x', date: '2026-12-05' },
+  const body = { descriptions: [[{ kind: 'paragraph', children: [{ kind: 'text', text: 'A dance party.' }] }]], occurrences: [
+    { name: 'Zumba', instructor: 'Emily C.', gymSlug: 'mountain-view', discipline: 'fitness', time: '13:30', durationMinutes: 60, signUpLink: 'https://x', date: '2026-12-05', descriptionIndex: 0 },
     { name: 'Late', instructor: '', gymSlug: 'mountain-view', discipline: 'fitness', time: '09:00', durationMinutes: 60, date: '2026-12-25' },
     { name: 'Other gym', gymSlug: 'sunnyvale', time: '10:00', date: '2026-12-05' },
   ] };
   const out = await loadMovement({ venueId: 'v', gym: 'mountain-view', now, fetchImpl: fake(body) });
   assert.deepEqual(out.map((c) => [c.title, c.instructor, c.start, c.end]), [['Zumba', 'Emily C.', '2026-12-05T21:30:00.000Z', '2026-12-05T22:30:00.000Z']]);
+  assert.equal(out[0].description, 'A dance party.');
 });
 
 test('arketa reader drops canceled classes', async () => {
@@ -47,7 +48,7 @@ test('mariana reader joins instructors and skips cancelled', async () => {
 test('ymca reader asks once per day and keeps scheduled classes', async () => {
   const urls = [];
   const fetchImpl = async (u) => { urls.push(String(u)); return { ok: true, json: async () => ({ data: { occurrences: [
-    { occurs_at: '2026-12-04T14:00:00Z', duration_in_hours: 0, duration_in_minutes: 51, service_title: 'BODYPUMP', trainer_name: 'Leslie Y', status: 'Scheduled', spare_slots: 0, service_group_size: 45 },
+    { occurs_at: '2026-12-04T14:00:00Z', duration_in_hours: 0, duration_in_minutes: 51, service_title: 'BODYPUMP', trainer_name: 'Leslie Y', status: 'Scheduled', spare_slots: 0, service_group_size: 45, service_description: '<p>Tone &amp; sculpt</p>' },
     { occurs_at: '2026-12-04T15:00:00Z', duration_in_minutes: 45, service_title: 'Cancelled one', status: 'Cancelled' },
   ] } }) }; };
   const out = await loadYmca({ venueId: 'v', locationId: '1385', days: 2, now, fetchImpl });
@@ -58,4 +59,5 @@ test('ymca reader asks once per day and keeps scheduled classes', async () => {
   assert.equal(out[0].end, '2026-12-04T14:51:00.000Z');
   assert.equal(out[0].spotsLeft, 0);
   assert.equal(out[0].capacity, 45);
+  assert.equal(out[0].description, 'Tone & sculpt');
 });
