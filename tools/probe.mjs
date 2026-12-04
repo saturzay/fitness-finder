@@ -35,3 +35,14 @@ for (const [name, url] of Object.entries(pages)) {
   await ctx.close();
 }
 await browser.close();
+
+// Print a summary to the job log (artifacts can't be downloaded from every place).
+import { readdir, readFile } from 'node:fs/promises';
+for (const f of (await readdir('probe-out')).sort()) {
+  const d = JSON.parse(await readFile(`probe-out/${f}`, 'utf8'));
+  console.log(`\n===== ${f} ${d.url}\nFRAMES: ${d.iframes.slice(0, 6).join(' , ')}\nTEXT: ${d.text.slice(0, 1200).replace(/\s+/g, ' ')}`);
+  for (const r of d.log) {
+    if (r.error) { console.log(`  ERROR ${r.error.slice(0, 300)}`); continue; }
+    console.log(`  ${r.method} ${r.status} ${r.url.slice(0, 300)} | ${r.ct.slice(0, 40)}${r.postData ? ' | POST ' + r.postData.slice(0, 300) : ''}\n    BODY ${r.body.slice(0, 700).replace(/\s+/g, ' ')}`);
+  }
+}
