@@ -15,6 +15,16 @@ function toggle(label, on, onclick, extra = {}) {
   b.setAttribute('aria-pressed', String(on));
   return b;
 }
+// Google Calendar "create event" link. No sign-in to this app needed; Google asks the user to confirm.
+function gcalUrl(c, v) {
+  const fmt = (iso) => iso.replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const end = c.end || new Date(new Date(c.start).getTime() + 3600000).toISOString();
+  const details = [c.instructor && `Instructor: ${c.instructor}`, c.description, c.bookUrl && `Book: ${c.bookUrl}`].filter(Boolean).join('\n\n');
+  const p = new URLSearchParams({ action: 'TEMPLATE', text: `${c.title}${v ? ' @ ' + v.short : ''}`, dates: `${fmt(c.start)}/${fmt(end)}`,
+    details: details.slice(0, 1500), location: v ? `${v.name}, ${v.address || ''}` : '', ctz: tz });
+  return `https://calendar.google.com/calendar/render?${p}`;
+}
+
 function nextDays(n) {
   const today = new Date();
   return Array.from({ length: n }, (_, i) => dayKey(new Date(today.getTime() + i * 86400000).toISOString()));
@@ -73,7 +83,8 @@ function render() {
           el('span', { className: `badge ${c.intensity}`, textContent: c.intensity === 'chill' ? 'Chill' : 'Exercise' }),
           c.spotsLeft != null ? el('span', { className: c.spotsLeft > 0 ? 'spots' : 'spots full', textContent: c.spotsLeft > 0 ? `${c.spotsLeft} spots left` : 'Full' }) : '',
           c.classRating != null ? el('span', { textContent: `★ ${c.classRating.toFixed(1)} class on ClassPass` }) : ''),
-        c.description ? el('details', {}, el('summary', { textContent: 'Description' }), el('p', { textContent: c.description })) : ''),
+        c.description ? el('details', {}, el('summary', { textContent: 'Description' }), el('p', { textContent: c.description })) : '',
+        el('a', { className: 'gcal', href: gcalUrl(c, v), target: '_blank', rel: 'noopener', textContent: '+ Add to Google Calendar' })),
       c.bookUrl ? el('a', { className: 'book', href: c.bookUrl, target: '_blank', rel: 'noopener', textContent: 'Book' }) : '');
   }));
 }
