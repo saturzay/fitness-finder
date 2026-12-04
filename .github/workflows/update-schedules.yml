@@ -29,3 +29,12 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the live page has the new version
+        run: |
+          sleep 30
+          curl -s https://saturzay.github.io/fitness-finder/ | grep -o 'app.js?v=[a-z0-9]*'
+          curl -s https://saturzay.github.io/fitness-finder/app.js | grep -c "Add to Google Calendar"

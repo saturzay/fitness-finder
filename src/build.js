@@ -25,3 +25,10 @@ console.log(`With instructor: ${classes.filter((c) => c.instructor).length} of $
 console.log(`Cycle: ${[...new Set(classes.filter((c) => c.types.includes('cycle')).map((c) => c.title))].join(' | ')}`);
 console.log(`Dance: ${[...new Set(classes.filter((c) => c.types.includes('dance')).map((c) => c.title))].join(' | ')}`);
 console.log(`With description: ${classes.filter((c) => c.description).length} of ${classes.length}; Y: ${classes.filter((c) => c.source === "ymca" && c.description).length} of ${classes.filter((c) => c.source === "ymca").length}`);
+
+// Cache-bust: stamp app.js and style.css links so phones load the new version right away.
+import { readFile as rf, writeFile as wf } from 'node:fs/promises';
+const idx = new URL('../public/index.html', import.meta.url);
+const v = Date.now().toString(36);
+const html = (await rf(idx, 'utf8')).replace(/(app\.js|style\.css)(\?v=[a-z0-9]+)?"/g, `$1?v=${v}"`);
+await wf(idx, html);
